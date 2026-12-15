@@ -1,0 +1,28 @@
+name: Ubuntu Full LTS
+description: Ubuntu desktop with the full set of applications, on the newest LTS release
+links:
+  source-code: https://github.com/slipstage/ubuntu
+  issues: https://github.com/slipstage/ubuntu/issues
+from:
+  distro: ubuntu
+  release: lts
+
+build:
+  ubuntu-desktop:
+    plugin: apt
+    packages:
+      - ubuntu-desktop
+  snap-packages:
+    plugin: snap
+    packages:
+      - desktop-security-center//1/stable
+      - firefox
+      - firmware-updater//1/stable
+      - gnome-46-2404
+      - gtk-common-themes
+      - hwctl
+      - mesa-2404
+      - prompting-client//1/stable
+      - snap-store//2/stable
+      - snapd-desktop-integration
+      - thunderbird

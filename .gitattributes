@@ -1,0 +1,6 @@
+# always lf, even on windows checkouts
+* text=auto eol=lf
+
+# count yaml in github's language bar, which leaves it out by default
+*.yaml linguist-detectable
+*.yml linguist-detectable
