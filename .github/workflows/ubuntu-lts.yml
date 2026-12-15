@@ -43,7 +43,3 @@ jobs:
           workdir: lts/${{ matrix.variant }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ghcr.io/${{ github.repository }}/${{ matrix.variant }}:lts
-
-      - name: show disk space
-        if: always()
-        run: df --human-readable /

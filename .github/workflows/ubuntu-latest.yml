@@ -1,0 +1,45 @@
+name: ubuntu latest
+
+on:
+  push:
+    branches: [main]
+    paths: ["latest/**", .github/workflows/ubuntu-latest.yml]
+  pull_request:
+    paths: ["latest/**", .github/workflows/ubuntu-latest.yml]
+  # the day after slipstage/images rebuilds the bases
+  schedule:
+    - cron: "0 3 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: ${{ matrix.variant }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [minimal, full]
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: docker/login-action@v4
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: slipstage/actions/build-push@main
+        with:
+          workdir: latest/${{ matrix.variant }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ghcr.io/${{ github.repository }}/${{ matrix.variant }}:latest
