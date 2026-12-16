@@ -2,8 +2,8 @@ name: Ubuntu Full LTS
 version: 26.04
 description: Ubuntu desktop with the full set of applications, on the newest LTS release
 links:
-  source-code: https://github.com/slipstage/ubuntu
-  issues: https://github.com/slipstage/ubuntu/issues
+  source-code: https://github.com/slipstage/ubuntu-desktop
+  issues: https://github.com/slipstage/ubuntu-desktop/issues
 from:
   distro: ubuntu
   release: lts

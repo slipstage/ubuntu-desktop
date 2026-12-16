@@ -2,8 +2,8 @@ name: Ubuntu Minimal LTS
 version: 26.04
 description: Ubuntu desktop with only the essential applications, on the newest LTS release
 links:
-  source-code: https://github.com/slipstage/ubuntu
-  issues: https://github.com/slipstage/ubuntu/issues
+  source-code: https://github.com/slipstage/ubuntu-desktop
+  issues: https://github.com/slipstage/ubuntu-desktop/issues
 from:
   distro: ubuntu
   release: lts
