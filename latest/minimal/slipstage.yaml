@@ -1,12 +1,26 @@
 name: Ubuntu Minimal Latest
 version: 26.10
 description: Ubuntu desktop with only the essential applications, on the newest release
+logo: ubuntu-logo.svg
+
 links:
   source-code: https://github.com/slipstage/ubuntu-desktop
   issues: https://github.com/slipstage/ubuntu-desktop/issues
+
+keywords:
+  - ubuntu
+  - ubuntu-desktop
+  - gnome
+  - snap
+  - latest
+
 from:
   distro: ubuntu
   release: latest
+
+requirements:
+  memory: 6GB
+  storage: 25GB
 
 build:
   ubuntu-desktop-minimal:

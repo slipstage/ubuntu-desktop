@@ -1,4 +1,4 @@
-## ubuntu desktop
+## <img src="ubuntu-logo.svg" alt="" height="28"> Ubuntu desktop
 
 [![ubuntu lts](https://github.com/slipstage/ubuntu-desktop/actions/workflows/ubuntu-lts.yml/badge.svg?branch=main)](https://github.com/slipstage/ubuntu-desktop/actions/workflows/ubuntu-lts.yml)
 [![ubuntu latest](https://github.com/slipstage/ubuntu-desktop/actions/workflows/ubuntu-latest.yml/badge.svg?branch=main)](https://github.com/slipstage/ubuntu-desktop/actions/workflows/ubuntu-latest.yml)
