@@ -1,0 +1,42 @@
+name: Ubuntu Minimal Devel
+version: 27.04
+description: Ubuntu desktop with only the essential applications, on the development release
+logo: ubuntu-logo.svg
+
+links:
+  source-code: https://github.com/slipstage/ubuntu-desktop
+  issues: https://github.com/slipstage/ubuntu-desktop/issues
+
+keywords:
+  - ubuntu
+  - ubuntu-desktop
+  - gnome
+  - snap
+  - devel
+
+from:
+  distro: ubuntu
+  release: devel
+
+requirements:
+  memory: 6GB
+  storage: 25GB
+
+build:
+  ubuntu-desktop-minimal:
+    plugin: apt
+    packages:
+      - ubuntu-desktop-minimal
+  snap-packages:
+    plugin: snap
+    packages:
+      - desktop-security-center//1/stable
+      - firefox
+      - firmware-updater//1/stable
+      - gnome-46-2404
+      - gtk-common-themes
+      - hwctl
+      - mesa-2404
+      - prompting-client//1/stable
+      - snap-store//2/stable
+      - snapd-desktop-integration

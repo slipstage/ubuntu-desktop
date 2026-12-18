@@ -1,0 +1,26 @@
+name: ubuntu full devel
+
+on:
+  push:
+    branches: [main]
+    paths: ["devel/full/**", .github/workflows/ubuntu-full-devel.yml, .github/workflows/build.yml]
+  pull_request:
+    paths: ["devel/full/**", .github/workflows/ubuntu-full-devel.yml, .github/workflows/build.yml]
+  # the day after slipstage/images rebuilds the bases
+  schedule:
+    - cron: "0 3 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  slip:
+    uses: ./.github/workflows/build.yml
+    with:
+      variant: full
+      release: devel
